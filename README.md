@@ -45,7 +45,7 @@ Edit the file `domain-list`.  Each line should have 2 space-separated values.  T
 
 ## Access logs
 
-The access log goes to stdout and to `/var/log/router/access.log` on the `accesslogs` volume. The file is rotated daily at midnight UTC, compressed, and deleted after 90 days. It isn't backed up.
+The access log goes to stdout and to `/var/log/router/access.log` on the `accesslogs` volume. The file is rotated daily at midnight UTC, compressed, and deleted after 90 days. It isn't backed up. The file (not stdout) has `key`, `token` and `code` query values replaced with `REDACTED`.
 
 ## Gotchas
 
