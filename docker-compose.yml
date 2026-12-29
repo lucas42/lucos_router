@@ -14,6 +14,7 @@ services:
       volumes:
         - "letsencrypt:/etc/letsencrypt"
         - "generatedconfig:/etc/nginx/conf.d/generated/"
+        - "accesslogs:/var/log/router/"
       image: lucas42/lucos_router:${VERSION:-latest}
       restart: always
       healthcheck:
@@ -26,3 +27,4 @@ services:
 volumes:
   generatedconfig:
   letsencrypt:
+  accesslogs:

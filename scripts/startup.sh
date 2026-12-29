@@ -16,6 +16,9 @@ update-domains.sh
 
 # Then re-run the script once a day using the cron
 [ -p /var/log/cron.log ] || mkfifo /var/log/cron.log
-echo "16 22 * * * /usr/bin/update-domains.sh >> /var/log/cron.log 2>&1" | crontab -
+crontab - <<END
+16 22 * * * /usr/bin/update-domains.sh >> /var/log/cron.log 2>&1
+0 0 * * * /usr/sbin/logrotate --state /var/log/router/logrotate.status /etc/logrotate-router.conf >> /var/log/cron.log 2>&1
+END
 service cron start
 cat <> /var/log/cron.log
