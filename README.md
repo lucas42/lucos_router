@@ -43,6 +43,10 @@ SCHEDULE_TRACKER_ENDPOINT=https://schedule-tracker.l42.eu/report-status
 
 Edit the file `domain-list`.  Each line should have 2 space-separated values.  The first is the domain to listen on and create a certificate on.  The second is the backend to route traffic for that host to (don't include a path on the url, but do include the protocol)
 
+## Access logs
+
+The access log goes to stdout and to `/var/log/router/access.log` on the `accesslogs` volume. The file is rotated daily at midnight UTC, compressed, and deleted after 90 days. It isn't backed up. The file (not stdout) has `key`, `token` and `code` query values replaced with `REDACTED`.
+
 ## Gotchas
 
 * DNS needs set-up _before_ running.  This is used as part of the letencrypt renewal step.
