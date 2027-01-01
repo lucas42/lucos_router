@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 set -m
-export $(cat /etc/.env | xargs)
+export $(grep -v "^KEY_" /etc/.env | xargs) # Keys stay off xargs' command line
 
 fetch-domainsets.sh
 
