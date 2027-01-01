@@ -4,9 +4,9 @@ set -e
 # Start up nginx in the background
 nginx -g "daemon off;" &
 
-# printenv doesn't quote values, which is a problem if one contains a space or newline
-# So do some hacky regexes to quote stuff
-env -0 | sed 's/"/\\"/g' | sed -z "s/\n/\\\\n/g" | sed 's/\x0/\n/g'| sed 's/=/="/' | sed 's/$/"/g' | sed 's/\\n/\n/g' > /etc/.env
+# Save the environment for cron jobs and certbot hooks. "export -p" quotes each value so that the file
+# can be sourced as it is.  It holds keys, so only root can read it.
+(umask 077; export -p > /etc/.env)
 
 # Fix permissions on any existing certs (certs pre-dating this change may have root-only keys)
 fix-cert-permissions.sh || true

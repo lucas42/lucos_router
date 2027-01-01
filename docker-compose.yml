@@ -11,6 +11,8 @@ services:
         - PRODUCTION
         - CERT_SERVER
         - SCHEDULE_TRACKER_ENDPOINT
+        - KEY_LUCOS_LOGANNE
+        - LOGANNE_ENDPOINT
       volumes:
         - "letsencrypt:/etc/letsencrypt"
         - "generatedconfig:/etc/nginx/conf.d/generated/"
